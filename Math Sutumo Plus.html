@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>P3 Maths Quiz - Multiple Choice | IMPROVE CLASS</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #cbd5e1;
+      --success-bg: #dcfce7;
+      --success-border: #16a34a;
+      --success-text: #14532d;
+      --error-bg: #fee2e2;
+      --error-border: #dc2626;
+      --error-text: #7f1d1d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 20px 14px 50px;
+      line-height: 1.6;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    header {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: white;
+      padding: 24px 20px;
+      border-radius: 14px;
+      text-align: center;
+      box-shadow: 0 6px 18px rgba(37, 99, 235, 0.2);
+      margin-bottom: 20px;
+    }
+
+    header h1 {
+      font-size: 1.65rem;
+      margin-bottom: 6px;
+    }
+
+    header p {
+      font-size: 0.95rem;
+      opacity: 0.92;
+    }
+
+    .author-badge {
+      display: inline-block;
+      margin-top: 10px;
+      background: rgba(255, 255, 255, 0.18);
+      padding: 4px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .status-bar {
+      position: sticky;
+      top: 10px;
+      z-index: 100;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 18px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+    }
+
+    .stats {
+      display: flex;
+      gap: 16px;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+
+    .stat-correct { color: #16a34a; }
+    .stat-wrong { color: #dc2626; }
+
+    .btn-restart {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 8px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-restart:hover {
+      background-color: var(--primary-dark);
+    }
+
+    .question-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      border: 1px solid var(--border);
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    .q-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .q-number {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 0.95rem;
+    }
+
+    .q-topic {
+      font-size: 0.78rem;
+      background: #e2e8f0;
+      color: #475569;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-weight: 600;
+    }
+
+    .q-text {
+      font-size: 1.06rem;
+      font-weight: 600;
+      margin-bottom: 14px;
+      white-space: pre-line;
+    }
+
+    .options-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      padding: 11px 14px;
+      border: 2px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 8px;
+      font-size: 0.98rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .option-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: #eff6ff;
+    }
+
+    .option-btn:disabled {
+      cursor: default;
+    }
+
+    .option-btn.correct {
+      background-color: var(--success-bg);
+      border-color: var(--success-border);
+      color: var(--success-text);
+      font-weight: 700;
+    }
+
+    .option-btn.wrong {
+      background-color: var(--error-bg);
+      border-color: var(--error-border);
+      color: var(--error-text);
+      font-weight: 700;
+    }
+
+    .feedback {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.correct {
+      background-color: var(--success-bg);
+      border-left: 4px solid var(--success-border);
+      color: var(--success-text);
+    }
+
+    .feedback.wrong {
+      background-color: var(--error-bg);
+      border-left: 4px solid var(--error-border);
+      color: var(--error-text);
+    }
+
+    footer {
+      text-align: center;
+      margin-top: 30px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.92rem;
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>P3 Maths Practice Quiz (Multiple Choice)</h1>
+      <p>All 38 questions &amp; sub-items from Weekly Assignments 11–15 and Revision 3.</p>
+      <div class="author-badge">Maked by Sujato Andika Nanda</div>
+    </header>
+
+    <div class="status-bar">
+      <div class="stats">
+        <span>Answered: <strong id="answered-count">0</strong> / <strong id="total-count">38</strong></span>
+        <span class="stat-correct">Correct: <strong id="correct-count">0</strong></span>
+        <span class="stat-wrong">Wrong: <strong id="wrong-count">0</strong></span>
+      </div>
+      <button class="btn-restart" onclick="initQuiz()">Restart &amp; Shuffle Quiz</button>
+    </div>
+
+    <div id="quiz-container"></div>
+
+    <footer>
+      Maked by Sujato Andika Nanda
+    </footer>
+  </div>
+
+  <script>
+    const questionsData = [
+      // Assignment 15: Word Problems (5 items)
+      {
+        topic: "WA 15 • Word Problems",
+        prompt: "Each double-decker bus can carry 92 passengers.\nHow many passengers can 3 double-decker buses carry?",
+        answer: "276",
+        options: ["276", "273", "95", "246"],
+        explanation: "92 × 3 = (90 × 3) + (2 × 3) = 270 + 6 = 276 passengers."
+      },
+      {
+        topic: "WA 15 • Word Problems",
+        prompt: "Sam wants to share 90 beads to 5 of his friends.\nHow many beads does each of his friends get?",
+        answer: "18",
+        options: ["18", "16", "19", "85"],
+        explanation: "90 ÷ 5 = 18 beads each (since 18 × 5 = 90)."
+      },
+      {
+        topic: "WA 15 • Word Problems",
+        prompt: "A bag costs $68. It costs 4 times as much as a pencil case.\nHow much does the pencil case cost?",
+        answer: "$17",
+        options: ["$17", "$272", "$18", "$64"],
+        explanation: "The pencil case costs 4 times less than the bag: $68 ÷ 4 = $17."
+      },
+      {
+        topic: "WA 15 • Word Problems",
+        prompt: "There were 86 people at a fun fair. Each person received 2 balloons.\nHow many balloons were given out altogether?",
+        answer: "172",
+        options: ["172", "162", "88", "182"],
+        explanation: "86 × 2 = (80 × 2) + (6 × 2) = 160 + 12 = 172 balloons."
+      },
+      {
+        topic: "WA 15 • Word Problems",
+        prompt: "Aiden can type 52 words in a minute.\nHow many words can he type in 5 minutes?",
+        answer: "260",
+        options: ["260", "250", "270", "57"],
+        explanation: "52 × 5 = (50 × 5) + (2 × 5) = 250 + 10 = 260 words."
+      },
+
+      // Assignment 14: Grid, Partitioning & Written Method (10 items)
+      {
+        topic: "WA 14 • Grid Multiplication",
+        prompt: "Complete the grid calculation for 2 × 34 (tens: 30, ones: 4):\n(2 × 30) + (2 × 4) = 60 + 8 = ?",
+        answer: "68",
+        options: ["68", "62", "78", "58"],
+        explanation: "60 + 8 = 68."
+      },
+      {
+        topic: "WA 14 • Grid Multiplication",
+        prompt: "Complete the grid calculation for 3 × 46 (tens: 40, ones: 6):\n(3 × 40) + (3 × 6) = 120 + 18 = ?",
+        answer: "138",
+        options: ["138", "128", "148", "126"],
+        explanation: "120 + 18 = 138."
+      },
+      {
+        topic: "WA 14 • Grid Multiplication",
+        prompt: "Complete the grid calculation for 4 × 37 (tens: 30, ones: 7):\n(4 × 30) + (4 × 7) = 120 + 28 = ?",
+        answer: "148",
+        options: ["148", "138", "158", "128"],
+        explanation: "120 + 28 = 148."
+      },
+      {
+        topic: "WA 14 • Grid Multiplication",
+        prompt: "Complete the grid calculation for 5 × 28 (tens: 20, ones: 8):\n(5 × 20) + (5 × 8) = 100 + 40 = ?",
+        answer: "140",
+        options: ["140", "120", "130", "150"],
+        explanation: "100 + 40 = 140."
+      },
+      {
+        topic: "WA 14 • Partitioning",
+        prompt: "Use partitioning to find 23 × 4:\n(20 × 4) + (3 × 4) = 80 + 12 = ?",
+        answer: "92",
+        options: ["92", "72", "82", "102"],
+        explanation: "80 + 12 = 92."
+      },
+      {
+        topic: "WA 14 • Partitioning",
+        prompt: "Use partitioning to find 47 × 2:\n(40 × 2) + (7 × 2) = 80 + 14 = ?",
+        answer: "94",
+        options: ["94", "84", "104", "82"],
+        explanation: "80 + 14 = 94."
+      },
+      {
+        topic: "WA 14 • Partitioning",
+        prompt: "Use partitioning to find 36 × 5:\n(30 × 5) + (6 × 5) = 150 + 30 = ?",
+        answer: "180",
+        options: ["180", "160", "170", "190"],
+        explanation: "150 + 30 = 180."
+      },
+      {
+        topic: "WA 14 • Partitioning",
+        prompt: "Use partitioning to find 54 × 3:\n(50 × 3) + (4 × 3) = 150 + 12 = ?",
+        answer: "162",
+        options: ["162", "152", "172", "154"],
+        explanation: "150 + 12 = 162."
+      },
+      {
+        topic: "WA 14 • Written Multiplication",
+        prompt: "Find the product using the written method:\n23 × 5 = ?",
+        answer: "115",
+        options: ["115", "105", "125", "110"],
+        explanation: "5 × 3 = 15 (write 5, carry 1); 5 × 20 + 10 = 110; 110 + 5 = 115."
+      },
+      {
+        topic: "WA 14 • Written Multiplication",
+        prompt: "Find the product using the written method:\n37 × 3 = ? and 64 × 2 = ?",
+        answer: "111 and 128",
+        options: ["111 and 128", "101 and 128", "111 and 138", "121 and 128"],
+        explanation: "37 × 3 = 111, and 64 × 2 = 128."
+      },
+
+      // Revision 3 Part I & II: Written Multiplication & Division (12 items)
+      {
+        topic: "Revision 3 • Written Multiplication",
+        prompt: "Find the product of 44 and 2 with written method.",
+        answer: "88",
+        options: ["88", "84", "66", "98"],
+        explanation: "44 × 2 = (40 × 2) + (4 × 2) = 80 + 8 = 88."
+      },
+      {
+        topic: "Revision 3 • Written Multiplication",
+        prompt: "Find the product of 35 and 4 with written method.",
+        answer: "140",
+        options: ["140", "120", "130", "150"],
+        explanation: "35 × 4 = (30 × 4) + (5 × 4) = 120 + 20 = 140."
+      },
+      {
+        topic: "Revision 3 • Written Multiplication",
+        prompt: "Find the product of 97 and 5 with written method.",
+        answer: "485",
+        options: ["485", "455", "475", "495"],
+        explanation: "97 × 5 = (90 × 5) + (7 × 5) = 450 + 35 = 485."
+      },
+      {
+        topic: "Revision 3 • Written Multiplication",
+        prompt: "Find the product of 74 and 3 with written method.",
+        answer: "222",
+        options: ["222", "212", "232", "202"],
+        explanation: "74 × 3 = (70 × 3) + (4 × 3) = 210 + 12 = 222."
+      },
+      {
+        topic: "Revision 3 • Written Multiplication",
+        prompt: "Find the product of 83 and 2 with written method.",
+        answer: "166",
+        options: ["166", "176", "156", "146"],
+        explanation: "83 × 2 = (80 × 2) + (3 × 2) = 160 + 6 = 166."
+      },
+      {
+        topic: "Revision 3 • Written Multiplication",
+        prompt: "Find the product of 65 and 4 with written method.",
+        answer: "260",
+        options: ["260", "240", "250", "280"],
+        explanation: "65 × 4 = (60 × 4) + (5 × 4) = 240 + 20 = 260."
+      },
+      {
+        topic: "Revision 3 • Written Division",
+        prompt: "Find the quotient and remainder: 64 ÷ 2 = ?",
+        answer: "32 R 0",
+        options: ["32 R 0", "34 R 2", "32 R 2", "31 R 0"],
+        explanation: "64 ÷ 2 = 32 with remainder 0 (32 × 2 = 64)."
+      },
+      {
+        topic: "Revision 3 • Written Division",
+        prompt: "Find the quotient and remainder: 51 ÷ 3 = ?",
+        answer: "17 R 0",
+        options: ["17 R 0", "16 R 3", "18 R 0", "17 R 1"],
+        explanation: "51 ÷ 3 = 17 with remainder 0 (17 × 3 = 51)."
+      },
+      {
+        topic: "Revision 3 • Written Division",
+        prompt: "Find the quotient and remainder: 73 ÷ 5 = ?",
+        answer: "14 R 3",
+        options: ["14 R 3", "13 R 3", "14 R 2", "15 R 3"],
+        explanation: "14 × 5 = 70, and 73 − 70 = 3 remainder, so 14 R 3."
+      },
+      {
+        topic: "Revision 3 • Written Division",
+        prompt: "Find the quotient and remainder: 83 ÷ 4 = ?",
+        answer: "20 R 3",
+        options: ["20 R 3", "23 R 0", "21 R 3", "20 R 1"],
+        explanation: "20 × 4 = 80, and 83 − 80 = 3 remainder, so 20 R 3."
+      },
+      {
+        topic: "Revision 3 • Written Division",
+        prompt: "Find the quotient and remainder: 46 ÷ 3 = ?",
+        answer: "15 R 1",
+        options: ["15 R 1", "16 R 1", "15 R 2", "14 R 4"],
+        explanation: "15 × 3 = 45, and 46 − 45 = 1 remainder, so 15 R 1."
+      },
+      {
+        topic: "Revision 3 • Written Division",
+        prompt: "Find the quotient and remainder: 97 ÷ 5 = ?",
+        answer: "19 R 2",
+        options: ["19 R 2", "17 R 2", "19 R 3", "18 R 7"],
+        explanation: "19 × 5 = 95, and 97 − 95 = 2 remainder, so 19 R 2."
+      },
+
+      // Revision 3 Part III: Word Problems (4 items)
+      {
+        topic: "Revision 3 • Word Problems",
+        prompt: "Joe has 74 stickers and shares 3 stickers to each friend (74 ÷ 3 = 24 R 2).\na) How many friends can he share to?\nb) How many stickers are left over?",
+        answer: "a) 24 friends, b) 2 stickers",
+        options: ["a) 24 friends, b) 2 stickers", "a) 4 friends, b) 71 stickers", "a) 25 friends, b) 1 sticker", "a) 24 friends, b) 0 stickers"],
+        explanation: "74 ÷ 3 = 24 remainder 2, so he can share to 24 friends with 2 stickers left over."
+      },
+      {
+        topic: "Revision 3 • Word Problems",
+        prompt: "Jessica scores 92 points, which is 4 times as many points as Audrey.\nWhat is Audrey's score?",
+        answer: "23",
+        options: ["23", "184", "88", "24"],
+        explanation: "Audrey's score is 92 ÷ 4 = 23 points."
+      },
+      {
+        topic: "Revision 3 • Word Problems",
+        prompt: "Larry saves $8 from his pocket money each month.\nHow much does he save in a year (12 months)?",
+        answer: "$96",
+        options: ["$96", "$16", "$86", "$104"],
+        explanation: "There are 12 months in a year: 12 × $8 = $96."
+      },
+      {
+        topic: "Revision 3 • Word Problems",
+        prompt: "Cedric buys 24 apples and 5 times as many oranges as apples.\nHow many fruits does he buy in total?",
+        answer: "144",
+        options: ["144", "29", "120", "168"],
+        explanation: "Apples = 1 part (24); oranges = 5 parts (120). Total = 6 × 24 = 144 fruits."
+      },
+
+      // Assignment 13: True/False & Number Lines (7 items)
+      {
+        topic: "WA 13 • True or False",
+        prompt: "Is this statement TRUE or FALSE?\n4 × 8 = 2 × 2 × 8",
+        answer: "TRUE",
+        options: ["TRUE", "FALSE"],
+        explanation: "Left side: 4 × 8 = 32. Right side: (2 × 2) × 8 = 4 × 8 = 32. Both sides are equal (TRUE)."
+      },
+      {
+        topic: "WA 13 • True or False",
+        prompt: "Is this statement TRUE or FALSE?\n28 × 5 = 14 × 10 × 2",
+        answer: "FALSE",
+        options: ["FALSE", "TRUE"],
+        explanation: "Left side: 28 × 5 = 140. Right side: 14 × 10 × 2 = 280. Since 140 ≠ 280, it is FALSE."
+      },
+      {
+        topic: "WA 13 • True or False",
+        prompt: "Is this statement TRUE or FALSE?\n3 × 2 × 15 = 6 × 15",
+        answer: "TRUE",
+        options: ["TRUE", "FALSE"],
+        explanation: "Left side: (3 × 2) × 15 = 6 × 15 = 90. Right side: 6 × 15 = 90. Both sides are equal (TRUE)."
+      },
+      {
+        topic: "WA 13 • True or False",
+        prompt: "Is this statement TRUE or FALSE?\n9 + 9 + 9 < 2 × 9",
+        answer: "FALSE",
+        options: ["FALSE", "TRUE"],
+        explanation: "Left side: 9 + 9 + 9 = 27. Right side: 2 × 9 = 18. 27 is greater than 18, not less (FALSE)."
+      },
+      {
+        topic: "WA 13 • True or False",
+        prompt: "Is this statement TRUE or FALSE?\n8 × 12 > 4 × 12",
+        answer: "TRUE",
+        options: ["TRUE", "FALSE"],
+        explanation: "Left side: 8 × 12 = 96. Right side: 4 × 12 = 48. 96 > 48 is TRUE."
+      },
+      {
+        topic: "WA 13 • True or False",
+        prompt: "Is this statement TRUE or FALSE?\n9 × 7 = 3 × 7 × 2",
+        answer: "FALSE",
+        options: ["FALSE", "TRUE"],
+        explanation: "Left side: 9 × 7 = 63. Right side: 3 × 7 × 2 = 42. Since 63 ≠ 42, it is FALSE."
+      },
+      {
+        topic: "WA 13 • Number Line Multiplication",
+        prompt: "Find the number line results for:\n• 4 × 26 (4 jumps of +26)\n• 3 × 18 (3 jumps of +18)",
+        answer: "104 and 54",
+        options: ["104 and 54", "94 and 54", "104 and 48", "108 and 54"],
+        explanation: "4 × 26 = 104 (26 → 52 → 78 → 104), and 3 × 18 = 54 (18 → 36 → 54)."
+      }
+    ];
+
+    let answered = 0;
+    let correct = 0;
+    let wrong = 0;
+
+    function shuffleArray(array) {
+      const copy = [...array];
+      for (let i = copy.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copy[i], copy[j]] = [copy[j], copy[i]];
+      }
+      return copy;
+    }
+
+    function updateScoreboard() {
+      document.getElementById("answered-count").textContent = answered;
+      document.getElementById("correct-count").textContent = correct;
+      document.getElementById("wrong-count").textContent = wrong;
+    }
+
+    function initQuiz() {
+      answered = 0;
+      correct = 0;
+      wrong = 0;
+      document.getElementById("total-count").textContent = questionsData.length;
+      updateScoreboard();
+
+      const container = document.getElementById("quiz-container");
+      container.innerHTML = "";
+
+      const shuffledQuestions = shuffleArray(questionsData);
+
+      shuffledQuestions.forEach((q, index) => {
+        const card = document.createElement("div");
+        card.className = "question-card";
+
+        const shuffledOptions = shuffleArray(q.options);
+
+        card.innerHTML = `
+          <div class="q-header">
+            <span class="q-number">Question ${index + 1}</span>
+            <span class="q-topic">${q.topic}</span>
+          </div>
+          <div class="q-text">${q.prompt}</div>
+          <div class="options-grid" id="options-${index}"></div>
+          <div class="feedback" id="feedback-${index}"></div>
+        `;
+
+        container.appendChild(card);
+
+        const optionsGrid = card.querySelector(`#options-${index}`);
+        const feedbackBox = card.querySelector(`#feedback-${index}`);
+
+        shuffledOptions.forEach((opt) => {
+          const btn = document.createElement("button");
+          btn.className = "option-btn";
+          btn.textContent = opt;
+
+          btn.addEventListener("click", () => {
+            const allBtns = optionsGrid.querySelectorAll("button");
+            allBtns.forEach((b) => (b.disabled = true));
+
+            answered++;
+            if (opt === q.answer) {
+              correct++;
+              btn.classList.add("correct");
+              feedbackBox.className = "feedback show correct";
+              feedbackBox.innerHTML = `<strong>Correct!</strong> Answer: <u>${q.answer}</u>. ${q.explanation}`;
+            } else {
+              wrong++;
+              btn.classList.add("wrong");
+              allBtns.forEach((b) => {
+                if (b.textContent === q.answer) {
+                  b.classList.add("correct");
+                }
+              });
+              feedbackBox.className = "feedback show wrong";
+              feedbackBox.innerHTML = `<strong>Incorrect.</strong> You chose "<strong>${opt}</strong>". Correct answer: <u>${q.answer}</u>. ${q.explanation}`;
+            }
+
+            updateScoreboard();
+          });
+
+          optionsGrid.appendChild(btn);
+        });
+      });
+
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    initQuiz();
+  </script>
+</body>
+</html>
